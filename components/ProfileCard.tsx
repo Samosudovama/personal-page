@@ -34,6 +34,18 @@ export default function ProfileCard() {
          birthDate,
          interests: parseInterests(interests),
       });
+      window.dispatchEvent(new Event("profile-updated"));
+      // dispatchEvent — это перечитывание localStorage в NewsCard.
+      // Объём там крошечный, на демо это невидимо.
+      // Но на собеседовании, если спросят «а что будет при частых изменениях?»,
+      //  можно блеснуть: «в идеале событие debounce’ится
+      //  — например, через setTimeout, чтобы пересчёт не дёргался на каждую букву.
+
+      // dispatchEvent стоит сразу после save
+      // — то есть сначала данные записываются в localStorage,
+      //  и только потом «кричим по громкой связи».
+      //  Порядок важен: если бы событие ушло раньше записи,
+      //   NewsCard перечитал(а) бы ещё старые данные.
    }, [birthDate, interests, ready]);
 
    const age = birthDate ? getAge(birthDate) : null;

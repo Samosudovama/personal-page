@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { load } from "../lib/storage";
 import { getZodiacSign } from "../lib/zodiac";
+import { getDailyHoroscope } from "../lib/horoscope";
+import { drawTarotCard, rollDice } from "../lib/fun";
+import type { TarotCard } from "../lib/fun";
+import { load } from "../lib/storage";
 import type { Profile } from "../types";
 
-const FACTS = [
+const FACTS: string[] = [
    "Мёд не портится: археологи находили съедобный мёд возрастом в тысячи лет.",
    "Осьминоги имеют три сердца и голубую кровь.",
    "Банан — это ягода, а земляника — нет.",
@@ -16,63 +19,77 @@ const FACTS = [
    "Твои навыки фронтенда растут каждый день — это проверенный факт.",
 ];
 
-const HOROSCOPE = [
-   "Сегодня звёзды советуют делать по чуть-чуть: маленький шаг — и день уже удался.",
-   "Вас ждёт приятная неожиданность. Возможно, она уже стоит у двери с тортом.",
-   "Отличный день, чтобы похвалить себя. Да-да, прямо сейчас.",
-   "Энергия сегодня щедрая: потратьте её на то, что по-настоящему радует.",
-   "Кто-то сегодня будет рад вас видеть. Может, даже ваш код. Он наконец заработал.",
-   "Сегодня всё складывается легче, чем кажется утром. Доверяйте течению.",
-   "Звёзды рекомендуют чай и хорошее настроение. Совместимо и очень эффективно.",
-   "Удача любит настойчивых — а вы именно такие. Дальше будет только интереснее.",
-];
+export default function FunCard({ selectedDate }: { selectedDate: string }) {
+   // Профиль нужен, чтобы вычислить знак зодиака.
+   const [profile, setProfile] = useState<Profile | null>(null);
 
-export default function FunCard() {
-   const [fact, setFact] = useState("");
-   const [horoscope, setHoroscope] = useState("");
-   const [sign, setSign] = useState("");
+   // Три развлекательных результата — по одному состоянию на каждый.
+   // null = «ещё не вытягивали»: показываем приглашение, а не пустоту.
+   const [card, setCard] = useState<TarotCard | null>(null);
+   const [dice, setDice] = useState<number | null>(null);
+   const [fact, setFact] = useState<string | null>(null);
 
-   useEffect(function () {
-      const profile = load<Profile | null>("profile", null);
-      if (profile && profile.birthDate) {
-         setSign(getZodiacSign(profile.birthDate));
-      }
+   // Читаем профиль с диска один раз при появлении карточки.
+   useEffect(() => {
+      setProfile(load<Profile | null>("profile", null));
    }, []);
 
-   const pickFact = () => {
-      const randomIndex = Math.floor(Math.random() * FACTS.length);
-      setFact(FACTS[randomIndex]);
-   };
-
-   const pickHoroscope = () => {
-      const randomIndex = Math.floor(Math.random() * HOROSCOPE.length);
-      setHoroscope(HOROSCOPE[randomIndex]);
-   };
+   // Производные значения — считаются на лету, не хранятся:
+   const sign = profile?.birthDate ? getZodiacSign(profile.birthDate) : null;
+   // Гороскоп — функция от знака и ДНЯ: сменился день в календаре →
+   // текст пересчитался сам, без единого useEffect. Точно как adaptNews.
+   const horoscope = sign ? getDailyHoroscope(sign, selectedDate) : null;
 
    return (
       <section className="tile">
          <h2>Развлечения</h2>
+         <small>Развлекательный элемент: не руководство к действию.</small>
 
-         <div className="fun-block">
-            <div className="fun-title">Случайный факт</div>
-            <p className="fun-text">
-               {fact || "Нажмите кнопку — узнаете что-то новое."}
+         {/* Гороскоп на день — показывается сразу, без кнопки */}
+
+         {sign && horoscope ? (
+            <>
+               <p className="fun-horoscope">
+                  Гороскоп для <strong>{sign}</strong> на {selectedDate}:
+               </p>
+               <p className="fun-horoscope-text">
+                  <strong>{horoscope}</strong>
+               </p>
+            </>
+         ) : (
+            <p>
+               Заполните дату рождения в профиле — появится гороскоп на день.
             </p>
-            <button type="button" className="add-btn" onClick={pickFact}>
+         )}
+
+         <div className="fun-actions">
+            {/* Таро: результат появляется только после нажатия */}
+            <button onClick={() => setCard(drawTarotCard())}>
+               Вытянуть карту Таро
+            </button>
+            {card && (
+               <p className="fun-result">
+                  <strong>{card.name}</strong> — {card.meaning}
+               </p>
+            )}
+
+            {/* Кубик: то же самое */}
+            <button onClick={() => setDice(rollDice())}>Бросить кубик</button>
+            {dice !== null && (
+               <p className="fun-result">
+                  Выпало: <strong>{dice}</strong>
+               </p>
+            )}
+
+            {/* Факт — как и было: случайный по клику */}
+            <button
+               onClick={() =>
+                  setFact(FACTS[Math.floor(Math.random() * FACTS.length)])
+               }
+            >
                Ещё факт
             </button>
-         </div>
-
-         <div className="fun-block">
-            <div className="fun-title">
-               Гороскоп{sign ? " (" + sign + ")" : ""}
-            </div>
-            <p className="fun-text">
-               {horoscope || "Нажмите кнопку — и получите только хорошее."}
-            </p>
-            <button type="button" className="add-btn" onClick={pickHoroscope}>
-               Узнать гороскоп
-            </button>
+            {fact && <p className="fun-result">{fact}</p>}
          </div>
       </section>
    );

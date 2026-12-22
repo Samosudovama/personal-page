@@ -18,7 +18,7 @@ export default function Home() {
             <CalendarCard onDateChange={setCurrentDate} />
             <HabitsCard currentDate={currentDate} />
             <NewsCard />
-            <FunCard />
+            <FunCard selectedDate={currentDate} />
          </div>
       </main>
    );

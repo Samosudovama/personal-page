@@ -16,7 +16,6 @@ main {
    max-width: 100%;
    margin: 0 auto;
    padding: 24px 2vw;
-   
 }
 
 /* заголовок Мой_личный_кабинет */
@@ -175,6 +174,7 @@ h1 {
    color: #a09a90;
 }
 
+/* юлок Новости - кнопки-звездочки */
 .fav-btn {
    background: transparent;
    border: none;
@@ -189,36 +189,22 @@ h1 {
    background: #f8f1e2;
 }
 
+/* блок Новости - заголовок новости с бейджем Для_вас */
 .news-title {
    font-weight: 600;
    font-size: 14px;
    margin: 2px 0;
 }
 
+/* блок Новости - текст новости */
 .news-text {
    font-size: 13px;
    color: #555;
    line-height: 1.4;
 }
 
-.fun-block {
-   margin-bottom: 16px;
-}
-
-.fun-title {
-   font-weight: 600;
-   font-size: 14px;
-   margin-bottom: 4px;
-}
-
-.fun-text {
-   font-size: 13px;
-   color: #555;
-   line-height: 1.4;
-   margin-bottom: 8px;
-}
-
-/* блок Новости - для отметки Для_вас - если в разделе Профиль внесен интерес (должен соответствовать интересу из tags в rout.ts) */
+/* блок Новости - для отметки Для_вас - если в разделе Профиль внесен интерес 
+(должен соответствовать интересу из tags в rout.ts) */
 .news-badge {
    font-size: 11px;
    font-weight: 400;
@@ -227,4 +213,61 @@ h1 {
    border-radius: 6px;
    padding: 2px 6px;
    margin-left: 4px;
+}
+
+/* блок Новости - подпись 1\2_и_т.д_Совпадает_с_интересом_Название_интереса */
+.news-reason {
+   color: #806b6b;
+   font-size: 0.8rem;
+   margin-top: 4px;
+}
+
+/* блок Новости - кнопка Сбросить_адаптацию */
+.reset-btn {
+   margin-bottom: 8px;
+   padding: 4px 10px;
+   font-size: 0.85rem;
+   cursor: pointer;
+}
+
+/* блок Развлечения - текст Гороскоп_для_..._на... */
+.fun-horoscope {
+   margin: 8px 0 2px;
+}
+
+/* блок Развлечения - текст, который выдается по запросу */
+.fun-horoscope-text {
+   margin: 0 0 8px;
+}
+
+/* блок Развлечения - общая структура */
+.fun-actions {
+   display: flex;
+   flex-direction: column; /* кнопки друг под другом */
+   align-items: flex-start; /* прижаты к левому краю, а не растянуты */
+   gap: 3px; /* расстояние между кнопками — меняй как захочешь */
+   margin: 8px 0;
+}
+
+/* блок Развлечения - кнопки Вытянуть_карту_таро, Бросить_кубик, Ещё_факт */
+.fun-actions button {
+   padding: 6px 12px;
+   border: 1px solid #dbd1d1;
+   border-radius: 8px;
+   background: #fff;
+   font-size: 0.9rem;
+   cursor: pointer;
+}
+
+/* блок Развлечения - наведение на кнопку */
+.fun-actions button:hover {
+   background: #f3f4f6;
+}
+
+/* блок Развлечения - как выводится при клике на кнопку (результат - предсказаник и т.д.) */
+.fun-result {
+   margin: 6px 0 0;
+   padding: 6px 10px;
+   background: #f9fafb;
+   border-radius: 8px;
 }
