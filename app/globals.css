@@ -1,26 +1,230 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* стили, общие для всех элементов */
+* {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+   font-family: system-ui, sans-serif;
+   background: #f5f3ee;
+   color: #2b2b2b;
+}
+
+main {
+   background: #e8e7e4;
+   max-width: 100%;
+   margin: 0 auto;
+   padding: 24px 2vw;
+   
+}
+
+/* заголовок Мой_личный_кабинет */
+h1 {
+   margin-bottom: 20px;
+}
+
+/* грид-сетка для блоков (Профиль, Календарь, Привычки, Новости, Развлечения) */
+.tiles {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 16px;
+}
+
+/* блок шаблон для (Профиль, Календарь, Привычки, Новости, Развлечения) */
+.tile {
+   background: #ffffff;
+   border-radius: 16px;
+   padding: 20px;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* титульные наименования блоков (Профиль, Календарь, Привычки, Новости, Развлечения) */
+.tile h2 {
+   margin-bottom: 12px;
+   font-size: 18px;
+}
+
+/* текст над строкой Ввод */
+.field {
+   display: block;
+   margin-bottom: 12px;
+   font-size: 14px;
+}
+
+/* строка Ввод (все input) */
+.field input {
+   display: block;
+   margin-top: 4px;
+   padding: 8px;
+   border: 1px solid #d8d1cc;
+   border-radius: 8px;
+   font-size: 14px;
+   width: 100%;
+}
+
+.placeholder {
+   color: #a09090;
+   font-size: 14px;
+}
+
+/* расположение блоков при ширине экрана до 900px - в две колонки шириной 1fr (одинаковой ширины) */
+@media (max-width: 900px) {
+   .tiles {
+      grid-template-columns: repeat(2, 1fr);
+   }
+}
+
+/* расположение блоков при ширине экрана до 600px */
+@media (max-width: 600px) {
+   .tiles {
+      grid-template-columns: 1fr;
+   }
+}
+
+.field input[type="date"] {
+   cursor: pointer;
+}
+
+.placeholder {
+   color: #a09a90;
+   font-size: 14px;
+   line-height: 1.4;
+}
+
+/* блок Привычки - Добавление_новой_привычки */
+.add-btn {
+   background: #f5f3ee;
+   border: 1px solid #d8d4cc;
+   padding: 8px 12px;
+   border-radius: 8px;
+   cursor: pointer;
+   font-size: 14px;
+   color: #2b2b2b;
+   transition: background 0.2s;
+}
+
+/* блок Привычки - на какой цвет меняется фон кнопки Добавить_привычку */
+.add-btn:hover {
+   background: #eae7e0;
+}
+
+/* строка Новая_привычка - Удаление */
+.remove-btn {
+   background: transparent;
+   border: none;
+   color: #c46a5a;
+   font-size: 16px;
+   cursor: pointer;
+   padding: 4px 8px;
+   border-radius: 6px;
+}
+
+.remove-btn:hover {
+   background: #f5e5e2;
+}
+
+/* блок Привычки строка Прогресс_выполнения_новых_привычек */
+.habit-stats {
+   margin-bottom: 10px;
+}
+
+.habit-stats-text {
+   font-size: 13px;
+   margin-bottom: 6px;
+}
+
+.habit-progress {
+   height: 6px;
+   background: #eae7e0;
+   border-radius: 3px;
+   overflow: hidden;
+}
+
+.habit-progress-fill {
+   height: 100%;
+   background: #7bb27a;
+   border-radius: 3px;
+   transition: width 0.3s ease;
+}
+
+/* блок Новости */
+.news-list {
+   list-style: none;
+   padding: 0;
+   margin: 0;
+}
+
+.news-item {
+   border-top: 1px solid #eae7e0;
+   padding: 10px 0;
+}
+
+.news-item:first-child {
+   border-top: none;
+}
+
+.news-head {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+
+.news-date {
+   font-size: 12px;
+   color: #a09a90;
+}
+
+.fav-btn {
+   background: transparent;
+   border: none;
+   font-size: 18px;
+   cursor: pointer;
+   padding: 2px 6px;
+   color: #d4a017;
+   border-radius: 6px;
+}
+
+.fav-btn:hover {
+   background: #f8f1e2;
+}
+
+.news-title {
+   font-weight: 600;
+   font-size: 14px;
+   margin: 2px 0;
+}
+
+.news-text {
+   font-size: 13px;
+   color: #555;
+   line-height: 1.4;
+}
+
+.fun-block {
+   margin-bottom: 16px;
+}
+
+.fun-title {
+   font-weight: 600;
+   font-size: 14px;
+   margin-bottom: 4px;
+}
+
+.fun-text {
+   font-size: 13px;
+   color: #555;
+   line-height: 1.4;
+   margin-bottom: 8px;
+}
+
+/* блок Новости - для отметки Для_вас - если в разделе Профиль внесен интерес (должен соответствовать интересу из tags в rout.ts) */
+.news-badge {
+   font-size: 11px;
+   font-weight: 400;
+   color: #07370f;
+   background: #e4eaed;
+   border-radius: 6px;
+   padding: 2px 6px;
+   margin-left: 4px;
 }
